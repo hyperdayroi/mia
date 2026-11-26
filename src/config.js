@@ -1,5 +1,5 @@
 // Toàn bộ secret lấy từ env (GitHub Actions Secrets) — không hard-code.
-export const OWNER_ID = "1217373421504041000";
+export const OWNER_ID = process.env.OWNER_ID || "1217373421504041000";
 
 export const DISCORD_TOKEN = process.env.DISCORD_TOKEN;
 
