@@ -32,6 +32,7 @@ jobs:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           CKEY_API_KEY: ${{ secrets.CKEY_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OWNER_ID: ${{ vars.OWNER_ID }}
           AI_PROVIDER: ${{ vars.AI_PROVIDER }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           MAX_RUNTIME_MIN: "345"
