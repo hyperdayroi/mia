@@ -3,8 +3,18 @@ import {
   GEMINI_API_KEY, GEMINI_API_BASE, GEMINI_MODEL
 } from "./config.js";
 
+// Thử lại tối đa 3 lần khi API báo quá tải tạm thời (429/500/503)
 export async function callChatModel(messages) {
-  return AI_PROVIDER === "gemini" ? callGemini(messages) : callCkey(messages);
+  const call = AI_PROVIDER === "gemini" ? callGemini : callCkey;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await call(messages);
+    } catch (err) {
+      const retryable = /"code":\s*(429|500|503)/.test(err.message);
+      if (!retryable || attempt >= 3) throw err;
+      await new Promise(r => setTimeout(r, attempt * 2000));
+    }
+  }
 }
 
 async function callCkey(messages) {

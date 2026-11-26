@@ -90,6 +90,6 @@ ${emojiListText(guild)}
 export default {
   displayName: "Mia",
   systemPrompt,
-  presence: "Đang solo ff với bố hyper",
+  presence: { name: "Đang solo ff với bố hyper" },
   apiErrorApology: "🥺 Uii... Mia xin lỗi cậu nhiều lắm...Hình như bố của Mia hết tiền nuôi Mia rồi nên Mia tạm thời không nói chuyện tiếp được á... 😭Nếu cậu thương Mia thì có thể ủng hộ bố của Mia một ly trà sữa ☕ hoặc một chút chi phí duy trì để Mia được quay lại trò chuyện với cậu nha! 💖 Dù có hay không thì Mia cũng cảm ơn cậu rất nhiều. Mia sẽ ngoan ngoãn đợi bố nạp tiền rồi quay lại nè! 🥹🌸"
 };
