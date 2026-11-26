@@ -1,1 +1,45 @@
+name: mia
 
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"   # dự phòng nếu chuỗi tự nối bị đứt
+
+# Chỉ 1 phiên chạy tại 1 thời điểm; phiên mới chờ phiên cũ xong rồi mới chạy (không trùng bot)
+concurrency:
+  group: mia-bot
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm install --omit=dev --no-audit --no-fund
+
+      - name: Chạy Mia
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          CKEY_API_KEY: ${{ secrets.CKEY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AI_PROVIDER: ${{ vars.AI_PROVIDER }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          MAX_RUNTIME_MIN: "345"
+        run: node src/index.js
+
+      # Bot tắt đúng giờ (exit 0) -> tự kích hoạt phiên kế tiếp, xếp hàng sau phiên này
+      - name: Nối phiên tiếp theo
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run mia.yml --ref "$GITHUB_REF_NAME"
